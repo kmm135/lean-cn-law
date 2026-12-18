@@ -128,7 +128,7 @@ If you have contributed to the community or find this project valuable and haven
 
 **MIT Global Lean Leaderboard ([GigaLean](https://www.gigalean.org))**
 
-- **#1 in 24-Hour Star Growth & #3 Overall**: Ranked #1 worldwide in 24-hour star growth across ~2,000 Lean repositories (ahead of OpenAI `openai/math`, Meta `code-proof`, `google/anneal`, and `leanprover/lean4`); reached #3 overall, held Global Top 4 across 10 consecutive updates, and repeatedly outranked Lean 4 itself, Meta, and Google DeepMind.
+- **#1 in 24-Hour Star Growth & #3 Overall**: Reached #1 worldwide in 24-hour star growth across ~2,000 Lean repositories (ahead of OpenAI `openai/math`, Meta `code-proof`, `google/anneal`, and `leanprover/lean4`) and #3 overall, holding Global Top 4 across 10 consecutive updates and repeatedly outranking Lean 4 itself, Meta, and Google DeepMind.
 - **Global Top 10 Across All Three Boards**: Simultaneously in the Global Top 10 out of 2,000+ Lean repositories on Overall Trending, Star Growth, and Proof Activity.
 - **#1 in Law & Policy Across All Three Boards**: Ranked #1 in the Law & Policy category on Overall Trending, Star Growth, and Proof Activity.
 
@@ -139,7 +139,7 @@ If you have contributed to the community or find this project valuable and haven
   - **#1 worldwide in forks**
   - **#1 worldwide in merged PRs** (1,000+ merged in under 5 days, 1,247 in launch week)
   - **Top 3 worldwide in stars** (#1 in Asia-Pacific)
-- **Global Formal-Law Directory ([Awesome Formal Law](https://github.com/lexifina/awesome-formal-law))**: Ranked **#1 in China**, **#1 in Asia-Pacific**, and **#2 worldwide** across 300+ jurisdiction projects worldwide (sister repository [`lean4terms`](https://github.com/lean-cn-law/lean4terms) is also listed under Frameworks and Templates).
+- **Global Formal-Law Directory ([Awesome Formal Law](https://github.com/lexifina/awesome-formal-law))**: Ranked **#1 in China**, **#1 in Asia-Pacific**, and **tied for #2 worldwide** by stars across 300+ jurisdiction projects (sister repository [`lean4terms`](https://github.com/lean-cn-law/lean4terms) is also listed under Frameworks and Templates).
 - **GitHub Global & Topic Rankings**:
   - **#2 worldwide by forks** (behind only Google DeepMind) and **#5 by stars** among 10,000+ Lean repositories created in December 2026
   - **#1 worldwide by forks among Lean repositories created in its launch week**

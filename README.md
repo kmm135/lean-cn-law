@@ -128,7 +128,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 **MIT 全球 Lean 趋势榜（[GigaLean](https://www.gigalean.org)）**
 
-- **24 小时 Star 增长全球第 1、综合趋势全球第 3**：在全网约 2,000 个 Lean 项目中位列 24 小时 Star 增长榜全球第 1（单日增长超越 OpenAI `openai/math`、Meta `code-proof`、`google/anneal` 与 `leanprover/lean4`）；综合趋势位列全球第 3，曾连续 10 期稳居全球前四，多次领先 Lean 4 官方仓库、Meta 与 Google DeepMind 同类项目。
+- **24 小时 Star 增长全球第 1、综合趋势全球第 3**：在全网约 2,000 个 Lean 项目中曾登顶 24 小时 Star 增长榜全球第 1（单日增长超越 OpenAI `openai/math`、Meta `code-proof`、`google/anneal` 与 `leanprover/lean4`）；综合趋势最高位列全球第 3，曾连续 10 期稳居全球前四，多次领先 Lean 4 官方仓库、Meta 与 Google DeepMind 同类项目。
 - **三榜同时位列全球前十**：在全网 2,000 余个 Lean 项目中，综合趋势、Star 增长与证明活动三个榜单同时跻身全球前十。
 - **法律与政策分类三榜均为全球第 1**：在综合趋势、Star 增长与证明活动三项榜单的法律与政策分类中均居全球第 1。
 
@@ -139,7 +139,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   - **Fork 数全球第 1**
   - **合并 PR 数全球第 1**（开源不到 5 天合并破千，首周合并 1,247 份）
   - **Star 数全球前三**（亚太第 1）
-- **国际法律形式化目录（[Awesome Formal Law](https://github.com/lexifina/awesome-formal-law)）**：在收录全球 300 余个法域项目的目录中位列**中国第 1**、**亚太第 1**、**全球第 2**（同组织仓库 [`lean4terms`](https://github.com/lean-cn-law/lean4terms) 亦入选框架与模板栏目）。
+- **国际法律形式化目录（[Awesome Formal Law](https://github.com/lexifina/awesome-formal-law)）**：在收录全球 300 余个法域项目的目录中按 Star 数位列**中国第 1**、**亚太第 1**、**并列全球第 2**（同组织仓库 [`lean4terms`](https://github.com/lean-cn-law/lean4terms) 亦入选框架与模板栏目）。
 - **GitHub 全球与分话题排名**：
   - **2026 年 12 月全球新建超 10,000 个 Lean 仓库中 Fork 数全球第 2**（仅次于 Google DeepMind）、**Star 数全球第 5**
   - **开源首周全球新建 Lean 仓库 Fork 数全球第 1**
