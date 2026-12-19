@@ -18,9 +18,9 @@
 
 LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，把现行法律、行政法规与司法解释中的硬性规则转化为计算机可严格推演的数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并提前检验修法草案的完备性。
 
-> 汇聚 **90+ 位贡献者**，累计收到 **2,000+ 份 PR**，完成 **2 万+ 项公开 Lean 数学证明**；全国 **300 部**现行法律全部完成基础形式化并覆盖绝大多数法律的专题深度建模，同步完成国务院 **584 部**行政法规与两高现行司法解释全量核查。
+> 汇聚 **90+ 位贡献者**，累计收到 **2,000+ 份 PR**，完成 **2 万+ 项公开 Lean 数学证明**；全国 **300 部**现行法律全部完成基础形式化并覆盖绝大多数法律的专题深度建模，同步完成国务院 **584 部**行政法规与两高现行司法解释核查。
 >
-> 在 [MIT 全球 Lean 趋势榜（GigaLean）](https://www.gigalean.org) 中位列 **24 小时 Star 增长全球第 1**（单日增长超越 OpenAI、Meta、Google 与 Lean 4）及**综合趋势全球第 3**，在综合趋势、Star 增长与证明活动三榜同时位列全球前十，并均为法律与政策类**全球第 1**；在国际法律形式化目录 [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law) 位列**亚太第 1、全球第 2**；在 GitHub 计算法学（`computational-law`）话题居 **Star 全球第 1**、**Fork 全球第 1**；在全球单一法域 Lean 法律形式化项目中，**贡献者人数全球第 1**、**Fork 数全球第 1**、**合并 PR 数全球第 1**。[查看国际榜单与学术引用 →](#国际榜单学术引用与权威收录)
+> 在 [MIT 全球 Lean 趋势榜（GigaLean）](https://www.gigalean.org) 中曾登顶 **24 小时 Star 增长全球第 1**（单日增长超越 OpenAI、Meta、Google 与 Lean 4）及**综合趋势全球第 3**，在综合趋势、Star 增长与证明活动三榜同时位列全球前十，并均为法律与政策类**全球第 1**；在国际法律形式化目录 [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law) 位列**亚太第 1、全球第 2**；在 GitHub 计算法学（`computational-law`）话题居 **Star 全球第 1**、**Fork 全球第 1**；在全球单一法域 Lean 法律形式化项目中，**贡献者人数全球第 1**、**Fork 数全球第 1**、**合并 PR 数全球第 1**。[查看国际榜单与学术引用 →](#国际榜单学术引用与权威收录)
 
 当前进展一览（明细见[进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)与[疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)）：
 
@@ -154,7 +154,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 - **跨法域借鉴与架构参考**：海外金融监管 Lean 4 框架 [esploro-group/lexcore](https://github.com/esploro-group/lexcore) 在架构决策记录中将本项目与美国 `lean-us-law` 并称为全球最大的两个 Lean 法律形式化项目，并参考本项目的纯核心零依赖设计；美国移民法形式化项目 [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration) 在其 `NOTICE` 中正式声明借鉴本项目的证明规范与语料复核流程；菲律宾法律合规项目 [ph-compliance-lean](https://github.com/raphaelmans/ph-compliance-lean)（用于 `balaod.ph` 实验性合规验证）将本项目列为中国法律形式化代表参考。
 - **学术引用**：研究论文 [StatuteCert-CN](https://github.com/ctf714/lean-china-law) 正式引用本项目，评价我们**开创**（*pioneered*）了中国法 Lean 4 形式化探索；[LawDiff](https://github.com/hhr2449/LawDiff) 与 [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison) 亦直接引用我们的案例与方法。
-- **语料、测试集与生态打包**：入选 [vjeux/slean](https://github.com/vjeux/slean) Lean 4.36 法律测试集与麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus)（收录 2,600+ 份形式化文件）；官方 Agent Skills 套件已打包进入 Nix 生态（[agents.nix](https://github.com/sudosubin/agents.nix)），并获 [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) 与 [LLM Digest](https://www.llm-digest.com/skills/lean-cn-law-lean-cn-law) 收录。
+- **语料与基准收录**：入选 [vjeux/slean](https://github.com/vjeux/slean) Lean 4.36 法律测试集与麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus)（收录 2,600+ 份形式化文件），官方 Agent Skills 套件已获 [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) 与 [LLM Digest](https://www.llm-digest.com/skills/lean-cn-law-lean-cn-law) 收录。
 
 ### 与美国同类项目 `lexifina/lean-us-law` 的直接对比
 
