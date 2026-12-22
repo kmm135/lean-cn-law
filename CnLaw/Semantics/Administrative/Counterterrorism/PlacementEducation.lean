@@ -31,116 +31,204 @@ open CnLaw CnLaw.Organization
   provision := ⟨.registered "cn_04_060", "2018-04-27", 30, "4"⟩
   quotation := "人民检察院对安置教育的决定和执行实行监督。"
 
-/-! ## 一、第 30 条第 1 款：社会危险性评估与安置教育建议 -/
-
-/-- 评估主体为监狱、看守所，评估时点为刑满释放前。 -/
+/-- 社会危险性评估义务。 -/
 @[legal_model] def assessmentDuty :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p1, methods := [.literal]
+     conclusion := "社会危险性评估义务。"
+     scopeNote := "不以已经评估为成立条件；法定时点为刑满释放前。"
+     externalFacts := ["适格服刑人员", "责任监所"] },
+    fun o i => (o).and i⟩
+
+theorem assessmentDuty_iff (o i : FactStatus) :
+    assessmentDuty.expected o i = .established ↔
+      o = .established ∧ i = .established := by
+  cases o <;> cases i <;> decide
+
+theorem assessmentDuty_negated_iff (o i : FactStatus) :
+    assessmentDuty.expected o i = .negated ↔
+      o = .negated ∨ i = .negated := by
+  cases o <;> cases i <;> decide
+
+/-- 评估义务与按时评估的事实均已核实。 -/
+@[legal_model] def assessmentPerformance :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p1, methods := [.literal]
-     conclusion := "对被判处徒刑以上刑罚的恐怖活动罪犯和极端主义罪犯，监狱、看守所应当在刑满释放前进行社会危险性评估。"
-     scopeNote := "只核评估义务的三个要件，不评价评估内容是否充分。"
-     externalFacts := ["是否恐怖活动罪犯或极端主义罪犯且被判处徒刑以上刑罚、评估主体是否为监狱或看守所、评估是否在刑满释放前作出。"] },
-    fun offender institution beforeRelease =>
-      (offender.and institution).and beforeRelease⟩
+     conclusion := "评估义务与按时评估的事实均已核实。"
+     scopeNote := "否定结果不等于评估义务不存在。"
+     externalFacts := ["适格服刑人员", "责任监所", "是否已在刑满释放前评估"] },
+    fun o i b => ((o).and i).and b⟩
 
-theorem assessmentDuty_iff (o i b : FactStatus) :
-    assessmentDuty.expected o i b = .established ↔
+theorem assessmentPerformance_iff (o i b : FactStatus) :
+    assessmentPerformance.expected o i b = .established ↔
       o = .established ∧ i = .established ∧ b = .established := by
   cases o <;> cases i <;> cases b <;> decide
 
-theorem assessmentDuty_negated_iff (o i b : FactStatus) :
-    assessmentDuty.expected o i b = .negated ↔
+theorem assessmentPerformance_negated_iff (o i b : FactStatus) :
+    assessmentPerformance.expected o i b = .negated ↔
       o = .negated ∨ i = .negated ∨ b = .negated := by
   cases o <;> cases i <;> cases b <;> decide
 
-/-- 评估应当听取有关基层组织和原办案机关的意见。 -/
+/-- 在该法定评估中听取两方意见的义务。 -/
 @[legal_model] def hearingDuty :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p1, methods := [.literal]
-     conclusion := "进行社会危险性评估，应当听取有关基层组织和原办案机关的意见。"
-     scopeNote := "两类意见来源各自核；不把已听取一方意见推定为已听取另一方。"
-     externalFacts := ["是否已听取有关基层组织的意见、是否已听取原办案机关的意见。"] },
-    fun grassroots originalAgency => grassroots.and originalAgency⟩
+     conclusion := "在该法定评估中听取两方意见的义务。"
+     scopeNote := "适用于这一法定评估程序，不以已经启动或听取为要件。"
+     externalFacts := ["适格服刑人员", "责任监所"] },
+    fun o i => (o).and i⟩
 
-theorem hearingDuty_iff (g a : FactStatus) :
-    hearingDuty.expected g a = .established ↔ g = .established ∧ a = .established := by
-  cases g <;> cases a <;> decide
+theorem hearingDuty_iff (o i : FactStatus) :
+    hearingDuty.expected o i = .established ↔
+      o = .established ∧ i = .established := by
+  cases o <;> cases i <;> decide
 
-theorem hearingDuty_negated_iff (g a : FactStatus) :
-    hearingDuty.expected g a = .negated ↔ g = .negated ∨ a = .negated := by
-  cases g <;> cases a <;> decide
+theorem hearingDuty_negated_iff (o i : FactStatus) :
+    hearingDuty.expected o i = .negated ↔
+      o = .negated ∨ i = .negated := by
+  cases o <;> cases i <;> decide
 
-/-- 经评估具有社会危险性的，监狱、看守所应当向罪犯服刑地的中级人民法院提出安置教育建议。 -/
-@[legal_model] def recommendationDuty :
-    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+/-- 两方意见均已在该法定评估程序中听取。 -/
+@[legal_model] def hearingPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p1, methods := [.literal]
-     conclusion := "经评估具有社会危险性的，监狱、看守所应当向罪犯服刑地的中级人民法院提出安置教育建议。"
-     scopeNote := "只核建议义务；是否作出安置教育决定由第 2 款另核。"
-     externalFacts := ["评估是否认定具有社会危险性、建议主体是否为监狱或看守所、接受建议的法院是否为罪犯服刑地的中级人民法院。"] },
-    fun dangerous institution court =>
-      if dangerous = .negated then .negated
-      else (dangerous.and institution).and court⟩
+     conclusion := "两方意见均已在该法定评估程序中听取。"
+     scopeNote := "漏听不否定听取义务或评估义务。"
+     externalFacts := ["适格服刑人员", "责任监所", "已听取基层组织", "已听取原办案机关"] },
+    fun o i g a => (((o).and i).and g).and a⟩
 
-theorem recommendationDuty_iff (d i c : FactStatus) :
-    recommendationDuty.expected d i c = .established ↔
-      d = .established ∧ i = .established ∧ c = .established := by
-  cases d <;> cases i <;> cases c <;> decide
+theorem hearingPerformance_iff (o i g a : FactStatus) :
+    hearingPerformance.expected o i g a = .established ↔
+      o = .established ∧ i = .established ∧ g = .established ∧ a = .established := by
+  cases o <;> cases i <;> cases g <;> cases a <;> decide
 
-theorem recommendationDuty_negated_iff (d i c : FactStatus) :
-    recommendationDuty.expected d i c = .negated ↔
-      d = .negated ∨ i = .negated ∨ c = .negated := by
-  cases d <;> cases i <;> cases c <;> decide
+theorem hearingPerformance_negated_iff (o i g a : FactStatus) :
+    hearingPerformance.expected o i g a = .negated ↔
+      o = .negated ∨ i = .negated ∨ g = .negated ∨ a = .negated := by
+  cases o <;> cases i <;> cases g <;> cases a <;> decide
 
-/-- 建议书副本应当抄送同级人民检察院。 -/
+/-- 向服刑地中级人民法院提出建议的义务。 -/
+@[legal_model] def recommendationDuty :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p1, methods := [.literal]
+     conclusion := "向服刑地中级人民法院提出建议的义务。"
+     scopeNote := "受文法院是法定目的地；错报不消灭义务。"
+     externalFacts := ["评估认定社会危险性", "责任监所"] },
+    fun d i => (d).and i⟩
+
+theorem recommendationDuty_iff (d i : FactStatus) :
+    recommendationDuty.expected d i = .established ↔
+      d = .established ∧ i = .established := by
+  cases d <;> cases i <;> decide
+
+theorem recommendationDuty_negated_iff (d i : FactStatus) :
+    recommendationDuty.expected d i = .negated ↔
+      d = .negated ∨ i = .negated := by
+  cases d <;> cases i <;> decide
+
+/-- 提交建议的法定条件和履行均已核实。 -/
+@[legal_model] def recommendationPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p1, methods := [.literal]
+     conclusion := "提交建议的法定条件和履行均已核实。"
+     scopeNote := "没有建议或受文法院不符不消灭义务。"
+     externalFacts := ["评估认定社会危险性", "责任监所", "已提出建议", "收到建议的法院为服刑地中院"] },
+    fun d i r c => (((d).and i).and r).and c⟩
+
+theorem recommendationPerformance_iff (d i r c : FactStatus) :
+    recommendationPerformance.expected d i r c = .established ↔
+      d = .established ∧ i = .established ∧ r = .established ∧ c = .established := by
+  cases d <;> cases i <;> cases r <;> cases c <;> decide
+
+theorem recommendationPerformance_negated_iff (d i r c : FactStatus) :
+    recommendationPerformance.expected d i r c = .negated ↔
+      d = .negated ∨ i = .negated ∨ r = .negated ∨ c = .negated := by
+  cases d <;> cases i <;> cases r <;> cases c <;> decide
+
+/-- 抄送建议书副本的义务。 -/
 @[legal_model] def recommendationCopyDuty :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p1, methods := [.literal]
-     conclusion := "提出安置教育建议的，应当将建议书副本抄送同级人民检察院。"
-     scopeNote := "只核抄送义务，不核抄送后的监督效果。"
-     externalFacts := ["是否已提出安置教育建议、是否已将建议书副本抄送同级人民检察院。"] },
-    fun recommended copied => recommended.and copied⟩
+     conclusion := "抄送建议书副本的义务。"
+     scopeNote := "与建议同段触发；抄送对象是同级人民检察院。"
+     externalFacts := ["评估认定社会危险性", "责任监所"] },
+    fun d i => (d).and i⟩
 
-theorem recommendationCopyDuty_iff (r c : FactStatus) :
-    recommendationCopyDuty.expected r c = .established ↔
-      r = .established ∧ c = .established := by
-  cases r <;> cases c <;> decide
+theorem recommendationCopyDuty_iff (d i : FactStatus) :
+    recommendationCopyDuty.expected d i = .established ↔
+      d = .established ∧ i = .established := by
+  cases d <;> cases i <;> decide
 
-theorem recommendationCopyDuty_negated_iff (r c : FactStatus) :
-    recommendationCopyDuty.expected r c = .negated ↔
-      r = .negated ∨ c = .negated := by
-  cases r <;> cases c <;> decide
+theorem recommendationCopyDuty_negated_iff (d i : FactStatus) :
+    recommendationCopyDuty.expected d i = .negated ↔
+      d = .negated ∨ i = .negated := by
+  cases d <;> cases i <;> decide
 
-/-! ## 二、第 30 条第 2 款：安置教育决定、决定书抄送与复议 -/
+/-- 建议书已依法抄送。 -/
+@[legal_model] def recommendationCopyPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p1, methods := [.literal]
+     conclusion := "建议书已依法抄送。"
+     scopeNote := "尚无建议书或漏抄不消灭抄送要求。"
+     externalFacts := ["评估认定社会危险性", "责任监所", "已有建议书", "已抄送同级检察院"] },
+    fun d i r c => (((d).and i).and r).and c⟩
 
-/-- 确有社会危险性的，罪犯服刑地的中级人民法院应当在罪犯刑满释放前作出安置教育决定。 -/
+theorem recommendationCopyPerformance_iff (d i r c : FactStatus) :
+    recommendationCopyPerformance.expected d i r c = .established ↔
+      d = .established ∧ i = .established ∧ r = .established ∧ c = .established := by
+  cases d <;> cases i <;> cases r <;> cases c <;> decide
+
+theorem recommendationCopyPerformance_negated_iff (d i r c : FactStatus) :
+    recommendationCopyPerformance.expected d i r c = .negated ↔
+      d = .negated ∨ i = .negated ∨ r = .negated ∨ c = .negated := by
+  cases d <;> cases i <;> cases r <;> cases c <;> decide
+
+/-- 在刑满释放前作出安置教育决定的义务。 -/
 @[legal_model] def decisionDuty :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p2, methods := [.literal]
+     conclusion := "在刑满释放前作出安置教育决定的义务。"
+     scopeNote := "法院是法定责任主体，不以实际已决定为要件。"
+     externalFacts := ["确有社会危险性", "是否为服刑地中级人民法院"] },
+    fun d c => (d).and c⟩
+
+theorem decisionDuty_iff (d c : FactStatus) :
+    decisionDuty.expected d c = .established ↔
+      d = .established ∧ c = .established := by
+  cases d <;> cases c <;> decide
+
+theorem decisionDuty_negated_iff (d c : FactStatus) :
+    decisionDuty.expected d c = .negated ↔
+      d = .negated ∨ c = .negated := by
+  cases d <;> cases c <;> decide
+
+/-- 法定决定义务和按时决定均已核实。 -/
+@[legal_model] def decisionPerformance :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p2, methods := [.literal]
-     conclusion := "对于确有社会危险性的，罪犯服刑地的中级人民法院应当在罪犯刑满释放前作出责令其在刑满释放后接受安置教育的决定。"
-     scopeNote := "只核决定义务的三个要件，不核决定内容是否合法。"
-     externalFacts := ["是否确有社会危险性、作出决定的法院是否为罪犯服刑地的中级人民法院、决定是否在刑满释放前作出。"] },
-    fun dangerous court beforeRelease =>
-      if dangerous = .negated then .negated
-      else (dangerous.and court).and beforeRelease⟩
+     conclusion := "法定决定义务和按时决定均已核实。"
+     scopeNote := "迟作决定不否定原义务，不核其他合法要素。"
+     externalFacts := ["确有社会危险性", "法定责任法院", "已于释放前作出决定"] },
+    fun d c b => ((d).and c).and b⟩
 
-theorem decisionDuty_iff (d c b : FactStatus) :
-    decisionDuty.expected d c b = .established ↔
+theorem decisionPerformance_iff (d c b : FactStatus) :
+    decisionPerformance.expected d c b = .established ↔
       d = .established ∧ c = .established ∧ b = .established := by
   cases d <;> cases c <;> cases b <;> decide
 
-theorem decisionDuty_negated_iff (d c b : FactStatus) :
-    decisionDuty.expected d c b = .negated ↔
+theorem decisionPerformance_negated_iff (d c b : FactStatus) :
+    decisionPerformance.expected d c b = .negated ↔
       d = .negated ∨ c = .negated ∨ b = .negated := by
   cases d <;> cases c <;> cases b <;> decide
 
-/-- 决定书副本应当抄送同级人民检察院。 -/
+/-- 对依法应作的决定抄送副本的要求。 -/
 @[legal_model] def decisionCopyDuty :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p2, methods := [.literal]
-     conclusion := "作出安置教育决定的，决定书副本应当抄送同级人民检察院。"
-     scopeNote := "只核抄送义务。"
-     externalFacts := ["是否已作出安置教育决定、是否已将决定书副本抄送同级人民检察院。"] },
-    fun decided copied => decided.and copied⟩
+     conclusion := "对依法应作的决定抄送副本的要求。"
+     scopeNote := "无决定书时尚不能抄送，但不以已抄送判定义务。"
+     externalFacts := ["确有社会危险性", "法定责任法院"] },
+    fun d c => (d).and c⟩
 
 theorem decisionCopyDuty_iff (d c : FactStatus) :
     decisionCopyDuty.expected d c = .established ↔
@@ -152,92 +240,147 @@ theorem decisionCopyDuty_negated_iff (d c : FactStatus) :
       d = .negated ∨ c = .negated := by
   cases d <;> cases c <;> decide
 
-/-- 被决定安置教育的人员对决定不服的，可以向上一级人民法院申请复议。 -/
-@[legal_model] def reconsiderationRight :
-    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+/-- 决定书副本已依法抄送。 -/
+@[legal_model] def decisionCopyPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p2, methods := [.literal]
-     conclusion := "被决定安置教育的人员对决定不服的，可以向上一级人民法院申请复议。"
-     scopeNote := "只核申请复议的资格与受理法院层级。本条未规定申请期限、审查期限及复议是否停止执行，这些均留待外部认定，不在模型内补设。"
-     externalFacts := ["是否为被决定安置教育的人员、是否对决定不服、是否向上一级人民法院申请。"] },
-    fun subject dissatisfied superiorCourt =>
-      (subject.and dissatisfied).and superiorCourt⟩
+     conclusion := "决定书副本已依法抄送。"
+     scopeNote := "不以此判断决定本身是否及时。"
+     externalFacts := ["确有社会危险性", "法定责任法院", "决定书已形成", "已抄送同级检察院"] },
+    fun d c w s => (((d).and c).and w).and s⟩
 
-theorem reconsiderationRight_iff (s d c : FactStatus) :
-    reconsiderationRight.expected s d c = .established ↔
-      s = .established ∧ d = .established ∧ c = .established := by
-  cases s <;> cases d <;> cases c <;> decide
+theorem decisionCopyPerformance_iff (d c w s : FactStatus) :
+    decisionCopyPerformance.expected d c w s = .established ↔
+      d = .established ∧ c = .established ∧ w = .established ∧ s = .established := by
+  cases d <;> cases c <;> cases w <;> cases s <;> decide
 
-theorem reconsiderationRight_negated_iff (s d c : FactStatus) :
-    reconsiderationRight.expected s d c = .negated ↔
-      s = .negated ∨ d = .negated ∨ c = .negated := by
-  cases s <;> cases d <;> cases c <;> decide
+theorem decisionCopyPerformance_negated_iff (d c w s : FactStatus) :
+    decisionCopyPerformance.expected d c w s = .negated ↔
+      d = .negated ∨ c = .negated ∨ w = .negated ∨ s = .negated := by
+  cases d <;> cases c <;> cases w <;> cases s <;> decide
 
-/-! ## 三、第 30 条第 3 款：组织实施、年度评估与解除 -/
+/-- 有权向上一级人民法院申请复议。 -/
+@[legal_model] def reconsiderationRight :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p2, methods := [.literal]
+     conclusion := "有权向上一级人民法院申请复议。"
+     scopeNote := "不以实际提出申请为要件。"
+     externalFacts := ["被决定安置教育", "对决定不服"] },
+    fun s d => (s).and d⟩
 
-/-- 安置教育由省级人民政府组织实施。 -/
-@[legal_model] def provincialOrganization : LegalModel (FactStatus → FactStatus) :=
+theorem reconsiderationRight_iff (s d : FactStatus) :
+    reconsiderationRight.expected s d = .established ↔
+      s = .established ∧ d = .established := by
+  cases s <;> cases d <;> decide
+
+theorem reconsiderationRight_negated_iff (s d : FactStatus) :
+    reconsiderationRight.expected s d = .negated ↔
+      s = .negated ∨ d = .negated := by
+  cases s <;> cases d <;> decide
+
+/-- 复议申请已向正确层级法院提出。 -/
+@[legal_model] def reconsiderationExercise :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p2, methods := [.literal]
+     conclusion := "复议申请已向正确层级法院提出。"
+     scopeNote := "实际未申请或投错法院不取消申请权。"
+     externalFacts := ["被决定安置教育", "对决定不服", "已申请", "实际受文法院为上一级人民法院"] },
+    fun s d a c => (((s).and d).and a).and c⟩
+
+theorem reconsiderationExercise_iff (s d a c : FactStatus) :
+    reconsiderationExercise.expected s d a c = .established ↔
+      s = .established ∧ d = .established ∧ a = .established ∧ c = .established := by
+  cases s <;> cases d <;> cases a <;> cases c <;> decide
+
+theorem reconsiderationExercise_negated_iff (s d a c : FactStatus) :
+    reconsiderationExercise.expected s d a c = .negated ↔
+      s = .negated ∨ d = .negated ∨ a = .negated ∨ c = .negated := by
+  cases s <;> cases d <;> cases a <;> cases c <;> decide
+
+/-- 组织实施主体符合法定层级。 -/
+@[legal_model] def provincialOrganization :
+    LegalModel (FactStatus → FactStatus) :=
   ⟨{ source := art30p3, methods := [.literal]
-     conclusion := "安置教育由省级人民政府组织实施。"
-     scopeNote := "只核组织实施主体，不核具体执行机构。"
-     externalFacts := ["组织实施主体是否为省级人民政府。"] },
-    fun provincial => provincial⟩
+     conclusion := "组织实施主体符合法定层级。"
+     scopeNote := "仅核组织主体，不核执行机构。"
+     externalFacts := ["组织实施主体为省级人民政府"] },
+    fun p => p⟩
 
 theorem provincialOrganization_iff (p : FactStatus) :
-    provincialOrganization.expected p = .established ↔ p = .established := by
+    provincialOrganization.expected p = .established ↔
+      p = .established := by
   cases p <;> decide
 
 theorem provincialOrganization_negated_iff (p : FactStatus) :
-    provincialOrganization.expected p = .negated ↔ p = .negated := by
+    provincialOrganization.expected p = .negated ↔
+      p = .negated := by
   cases p <;> decide
 
-/-- 安置教育机构应当每年对被安置教育人员进行评估。 -/
+/-- 相应年度应进行评估。 -/
 @[legal_model] def annualEvaluationDuty :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p3, methods := [.literal]
+     conclusion := "相应年度应进行评估。"
+     scopeNote := "年度起算与日历另核；不以实际评估为要件。"
+     externalFacts := ["被安置教育", "是否为责任安置教育机构"] },
+    fun p i => (p).and i⟩
+
+theorem annualEvaluationDuty_iff (p i : FactStatus) :
+    annualEvaluationDuty.expected p i = .established ↔
+      p = .established ∧ i = .established := by
+  cases p <;> cases i <;> decide
+
+theorem annualEvaluationDuty_negated_iff (p i : FactStatus) :
+    annualEvaluationDuty.expected p i = .negated ↔
+      p = .negated ∨ i = .negated := by
+  cases p <;> cases i <;> decide
+
+/-- 该年度的评估义务及履行已核实。 -/
+@[legal_model] def annualEvaluationPerformance :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p3, methods := [.literal]
-     conclusion := "安置教育机构应当每年对被安置教育人员进行评估。"
-     scopeNote := "按整年序核；年度起算、跨年折算与实际日历另核。评估义务与评估结论分开核。"
-     externalFacts := ["是否属于被安置教育人员、实施评估的是否为安置教育机构、该年度是否已进行评估。"] },
-    fun inPlacement institution evaluated =>
-      (inPlacement.and institution).and evaluated⟩
+     conclusion := "该年度的评估义务及履行已核实。"
+     scopeNote := "漏评不否定评估义务。"
+     externalFacts := ["被安置教育", "责任安置教育机构", "该年度已评估"] },
+    fun p i e => ((p).and i).and e⟩
 
-theorem annualEvaluationDuty_iff (p i e : FactStatus) :
-    annualEvaluationDuty.expected p i e = .established ↔
+theorem annualEvaluationPerformance_iff (p i e : FactStatus) :
+    annualEvaluationPerformance.expected p i e = .established ↔
       p = .established ∧ i = .established ∧ e = .established := by
   cases p <;> cases i <;> cases e <;> decide
 
-theorem annualEvaluationDuty_negated_iff (p i e : FactStatus) :
-    annualEvaluationDuty.expected p i e = .negated ↔
+theorem annualEvaluationPerformance_negated_iff (p i e : FactStatus) :
+    annualEvaluationPerformance.expected p i e = .negated ↔
       p = .negated ∨ i = .negated ∨ e = .negated := by
   cases p <;> cases i <;> cases e <;> decide
 
-/-- 对于确有悔改表现、不致再危害社会的，安置教育机构应当及时提出解除安置教育的意见。 -/
+/-- 机构应及时提出解除意见。 -/
 @[legal_model] def releaseOpinionDuty :
-    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p3, methods := [.literal]
-     conclusion := "对于确有悔改表现，不致再危害社会的，安置教育机构应当及时提出解除安置教育的意见。"
-     scopeNote := "两个实质条件并列核，不以其中一项推定另一项。本条未规定评估后提出意见的具体期限，'及时'不折算为确定天数。"
-     externalFacts := ["是否确有悔改表现、是否不致再危害社会、提出意见的主体是否为安置教育机构。"] },
-    fun inPlacement reformed safe =>
-      if inPlacement = .established then reformed.and safe else .undetermined⟩
+     conclusion := "机构应及时提出解除意见。"
+     scopeNote := "两实质条件并列；不硬设天数。"
+     externalFacts := ["被安置教育", "责任安置教育机构", "确有悔改表现", "不致再危害社会"] },
+    fun p i r s => (((p).and i).and r).and s⟩
 
-theorem releaseOpinionDuty_iff (p r s : FactStatus) :
-    releaseOpinionDuty.expected p r s = .established ↔
-      p = .established ∧ r = .established ∧ s = .established := by
-  cases p <;> cases r <;> cases s <;> decide
+theorem releaseOpinionDuty_iff (p i r s : FactStatus) :
+    releaseOpinionDuty.expected p i r s = .established ↔
+      p = .established ∧ i = .established ∧ r = .established ∧ s = .established := by
+  cases p <;> cases i <;> cases r <;> cases s <;> decide
 
-theorem releaseOpinionDuty_negated_iff (p r s : FactStatus) :
-    releaseOpinionDuty.expected p r s = .negated ↔
-      p = .established ∧ (r = .negated ∨ s = .negated) := by
-  cases p <;> cases r <;> cases s <;> decide
+theorem releaseOpinionDuty_negated_iff (p i r s : FactStatus) :
+    releaseOpinionDuty.expected p i r s = .negated ↔
+      p = .negated ∨ i = .negated ∨ r = .negated ∨ s = .negated := by
+  cases p <;> cases i <;> cases r <;> cases s <;> decide
 
-/-- 解除安置教育的意见报决定安置教育的中级人民法院作出决定。 -/
+/-- 该解除意见路径的决定主体匹配。 -/
 @[legal_model] def releaseDecisionAuthority :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p3, methods := [.literal]
-     conclusion := "解除安置教育的意见报决定安置教育的中级人民法院作出决定。"
-     scopeNote := "只核作出解除决定的主体，不核该法院是否同意解除。"
-     externalFacts := ["是否已提出解除安置教育的意见、作出决定的法院是否即为决定安置教育的中级人民法院。"] },
-    fun opinion court => opinion.and court⟩
+     conclusion := "该解除意见路径的决定主体匹配。"
+     scopeNote := "不证明法院已经作出决定或已准予解除；不评价个人申请的处理路径。"
+     externalFacts := ["机构已提出解除意见", "本次受文法院为原决定中院"] },
+    fun o c => (o).and c⟩
 
 theorem releaseDecisionAuthority_iff (o c : FactStatus) :
     releaseDecisionAuthority.expected o c = .established ↔
@@ -249,36 +392,128 @@ theorem releaseDecisionAuthority_negated_iff (o c : FactStatus) :
       o = .negated ∨ c = .negated := by
   cases o <;> cases c <;> decide
 
-/-- 被安置教育人员有权申请解除安置教育。 -/
+/-- 有权申请解除安置教育。 -/
 @[legal_model] def applicationRight :
+    LegalModel (FactStatus → FactStatus) :=
+  ⟨{ source := art30p3, methods := [.literal]
+     conclusion := "有权申请解除安置教育。"
+     scopeNote := "不以提出申请、机构意见、评估结论或准予解除为要件。"
+     externalFacts := ["被安置教育人员身份"] },
+    fun p => p⟩
+
+theorem applicationRight_iff (p : FactStatus) :
+    applicationRight.expected p = .established ↔
+      p = .established := by
+  cases p <;> decide
+
+theorem applicationRight_negated_iff (p : FactStatus) :
+    applicationRight.expected p = .negated ↔
+      p = .negated := by
+  cases p <;> decide
+
+/-- 申请权及其实际行使均已核实。 -/
+@[legal_model] def applicationExercise :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p3, methods := [.literal]
-     conclusion := "被安置教育人员有权申请解除安置教育。"
-     scopeNote := "只核申请权。本条未规定受理期限、审查期限与准许条件，申请权不等同于解除结果。"
-     externalFacts := ["是否属于被安置教育人员、是否已提出解除申请。"] },
-    fun inPlacement applied => inPlacement.and applied⟩
+     conclusion := "申请权及其实际行使均已核实。"
+     scopeNote := "未行使不影响申请权；不判断最终解除。"
+     externalFacts := ["被安置教育人员身份", "已提出解除申请"] },
+    fun p a => (p).and a⟩
 
-theorem applicationRight_iff (p a : FactStatus) :
-    applicationRight.expected p a = .established ↔
+theorem applicationExercise_iff (p a : FactStatus) :
+    applicationExercise.expected p a = .established ↔
       p = .established ∧ a = .established := by
   cases p <;> cases a <;> decide
 
-theorem applicationRight_negated_iff (p a : FactStatus) :
-    applicationRight.expected p a = .negated ↔
+theorem applicationExercise_negated_iff (p a : FactStatus) :
+    applicationExercise.expected p a = .negated ↔
       p = .negated ∨ a = .negated := by
   cases p <;> cases a <;> decide
 
-/-! ## 四、第 30 条第 4 款：检察监督 -/
+/-- 应对安置教育决定实行监督。 -/
+@[legal_model] def decisionSupervisionDuty :
+    LegalModel (FactStatus → FactStatus) :=
+  ⟨{ source := art30p4, methods := [.literal]
+     conclusion := "应对安置教育决定实行监督。"
+     scopeNote := "法条规定的是职责，不以实际监督为要件。"
+     externalFacts := ["是否为人民检察院"] },
+    fun p => p⟩
 
-/-- 人民检察院对安置教育的决定和执行实行监督。 -/
+theorem decisionSupervisionDuty_iff (p : FactStatus) :
+    decisionSupervisionDuty.expected p = .established ↔
+      p = .established := by
+  cases p <;> decide
+
+theorem decisionSupervisionDuty_negated_iff (p : FactStatus) :
+    decisionSupervisionDuty.expected p = .negated ↔
+      p = .negated := by
+  cases p <;> decide
+
+/-- 应对安置教育执行实行监督。 -/
+@[legal_model] def executionSupervisionDuty :
+    LegalModel (FactStatus → FactStatus) :=
+  ⟨{ source := art30p4, methods := [.literal]
+     conclusion := "应对安置教育执行实行监督。"
+     scopeNote := "不以是否已经监督安置教育决定为前提。"
+     externalFacts := ["是否为人民检察院"] },
+    fun p => p⟩
+
+theorem executionSupervisionDuty_iff (p : FactStatus) :
+    executionSupervisionDuty.expected p = .established ↔
+      p = .established := by
+  cases p <;> decide
+
+theorem executionSupervisionDuty_negated_iff (p : FactStatus) :
+    executionSupervisionDuty.expected p = .negated ↔
+      p = .negated := by
+  cases p <;> decide
+
+/-- 决定一侧的监督已经履行。 -/
+@[legal_model] def decisionSupervisionPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p4, methods := [.literal]
+     conclusion := "决定一侧的监督已经履行。"
+     scopeNote := "不推定执行一侧已监督。"
+     externalFacts := ["是否为人民检察院", "已经监督安置教育决定"] },
+    fun p d => (p).and d⟩
+
+theorem decisionSupervisionPerformance_iff (p d : FactStatus) :
+    decisionSupervisionPerformance.expected p d = .established ↔
+      p = .established ∧ d = .established := by
+  cases p <;> cases d <;> decide
+
+theorem decisionSupervisionPerformance_negated_iff (p d : FactStatus) :
+    decisionSupervisionPerformance.expected p d = .negated ↔
+      p = .negated ∨ d = .negated := by
+  cases p <;> cases d <;> decide
+
+/-- 执行一侧的监督已经履行。 -/
+@[legal_model] def executionSupervisionPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := art30p4, methods := [.literal]
+     conclusion := "执行一侧的监督已经履行。"
+     scopeNote := "不推定决定一侧已监督。"
+     externalFacts := ["是否为人民检察院", "已经监督安置教育执行"] },
+    fun p e => (p).and e⟩
+
+theorem executionSupervisionPerformance_iff (p e : FactStatus) :
+    executionSupervisionPerformance.expected p e = .established ↔
+      p = .established ∧ e = .established := by
+  cases p <;> cases e <;> decide
+
+theorem executionSupervisionPerformance_negated_iff (p e : FactStatus) :
+    executionSupervisionPerformance.expected p e = .negated ↔
+      p = .negated ∨ e = .negated := by
+  cases p <;> cases e <;> decide
+
+/-- 决定与执行两侧的监督均已履行。 -/
 @[legal_model] def procuratorateSupervision :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := art30p4, methods := [.literal]
-     conclusion := "人民检察院对安置教育的决定和执行实行监督。"
-     scopeNote := "只核监督范围，不核监督方式与监督效果。"
-     externalFacts := ["是否由人民检察院实施监督、监督对象是否包括安置教育的决定、监督对象是否包括安置教育的执行。"] },
-    fun procuratorate overDecision overExecution =>
-      (procuratorate.and overDecision).and overExecution⟩
+     conclusion := "决定与执行两侧的监督均已履行。"
+     scopeNote := "合并履行检查；一侧未履行不等于另一侧未履行或监督义务不存在。"
+     externalFacts := ["是否为人民检察院", "已经监督安置教育决定", "已经监督安置教育执行"] },
+    fun p d e => ((p).and d).and e⟩
 
 theorem procuratorateSupervision_iff (p d e : FactStatus) :
     procuratorateSupervision.expected p d e = .established ↔
@@ -290,83 +525,113 @@ theorem procuratorateSupervision_negated_iff (p d e : FactStatus) :
       p = .negated ∨ d = .negated ∨ e = .negated := by
   cases p <;> cases d <;> cases e <;> decide
 
-/-! ## 五、年度序列：第 30 条第 3 款解除触发条件的逐年核对 -/
+/-! ## 年度序列与回归
 
-/-- 一个年度评估结论的两个并列实质条件。 -/
-@[legal_auxiliary "年度评估结论的记录类型，本身不承载第 30 条的法律判断；法律判断由 releaseOpinionDuty 与 annualEvaluationDuty 承载。"]
+序列中的每个记录是一年；同一序列固定在安置状态和责任机构。
+逐年检验评估是否履行，与解除意见的两项实质事实分别核对，不从评估行为推定结论。
+-/
+
+/-- 一个整年的外部事实输入。 -/
+@[legal_auxiliary "逐年事实记录；法律判断由评估与解除意见法律模型承担。"]
 structure YearReview where
   reformed : FactStatus
   notDangerous : FactStatus
+  evaluated : FactStatus
 
-/-- 年度评估结论中只要「确有悔改表现」一项被否定，该年度的解除意见义务即不成立。
-这是三值逻辑的否定占优，不是对评估结论的实体评价。 -/
-theorem no_release_when_not_reformed (y : YearReview) (h : y.reformed = .negated) :
-    releaseOpinionDuty.expected .established y.reformed y.notDangerous = .negated := by
-  rw [h]; rfl
+/-- 适格主体固定；任意一年只要缺一个实质条件，该年不触发解除意见。 -/
+theorem no_release_across_any_number_of_years (years : List YearReview)
+    (h : ∀ y ∈ years, y.reformed = .negated ∨ y.notDangerous = .negated) :
+    ∀ y ∈ years,
+      releaseOpinionDuty.expected .established .established y.reformed y.notDangerous =
+        .negated := by
+  intro y hy
+  rcases h y hy with hReformed | hDangerous
+  · exact (releaseOpinionDuty_negated_iff _ _ _ _).mpr (Or.inr (Or.inr (Or.inl hReformed)))
+  · exact (releaseOpinionDuty_negated_iff _ _ _ _).mpr (Or.inr (Or.inr (Or.inr hDangerous)))
 
-/-- 逐年列表中，只要每一年的「确有悔改表现」均被否定，解除意见义务在任何一年都不成立。 -/
-theorem no_release_in_any_year (years : List YearReview)
-    (h : years.all (fun y => y.reformed = .negated) = true) :
-    years.all (fun y =>
-      releaseOpinionDuty.expected .established y.reformed y.notDangerous = .negated) = true := by
-  induction years with
-  | nil => rfl
-  | cons y rest ih =>
-    simp only [List.all_cons, Bool.and_eq_true] at h
-    simp only [List.all_cons, Bool.and_eq_true]
-    exact ⟨(decide_eq_true_eq).mpr (no_release_when_not_reformed y (of_decide_eq_true h.1)), ih h.2⟩
-
-/-- 只要每年评估结论中「确有悔改表现」或「不致再危害社会」任一项被否定，
-第 30 条第 3 款在任意多个年度内都不触发解除意见义务。
-本定理只陈述第 30 条明示条件在给定年度序列下的触发结果，不认定该条是否完备，
-也不推出被安置教育人可以无限期被安置教育——其他条件组合、
-被安置教育人员的申请权（第 3 款末句）与检察监督（第 4 款）均未被本定理排除。 -/
-theorem no_release_across_any_number_of_years :
-    ∀ (n : Nat) (r s : FactStatus),
-      r = .negated ∨ s = .negated →
-      (List.replicate n (YearReview.mk r s)).all (fun y =>
-        releaseOpinionDuty.expected .established y.reformed y.notDangerous = .negated) = true := by
-  intro n r s h
-  have single : releaseOpinionDuty.expected .established r s = .negated := by
-    rcases h with h | h
-    · exact no_release_when_not_reformed (YearReview.mk r s) h
-    · subst h; cases r <;> decide
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    simp only [List.replicate_succ, List.all_cons, Bool.and_eq_true]
-    exact ⟨(decide_eq_true_eq).mpr single, ih⟩
-
-/-- 相应地，年度评估义务在同一序列下逐年成立：每年都评估本身并不解除安置教育。 -/
+/-- 在整个序列都属于安置期间、责任机构适格时，每年都须评估。
+实际是否评估由右侧逐年判断，而不是在前提中假定已经履行。 -/
 theorem annual_duty_holds_every_year (years : List YearReview) :
-    years.all (fun _ => annualEvaluationDuty.expected .established .established .established
-      = .established) = true := by
-  induction years with
-  | nil => rfl
-  | cons _ rest ih =>
-    simp only [List.all_cons, Bool.and_eq_true]
-    exact ⟨by decide, ih⟩
+    ∀ y ∈ years,
+      annualEvaluationDuty.expected .established .established = .established ∧
+      annualEvaluationPerformance.expected .established .established y.evaluated = y.evaluated :=
+  fun y _ => by cases y.evaluated <;> decide
 
-/-! ## 六、防止跨款错引与漏引 -/
+/-- 未申请或申请事实未知，只改变行使结果。 -/
+theorem application_right_not_lost_by_nonexercise (a : FactStatus) :
+    applicationRight.expected .established = .established ∧
+    applicationExercise.expected .established a = a := by
+  cases a <;> decide
+
+/-- 迟评不取消义务。 -/
+theorem assessment_duty_not_lost_by_delay (b : FactStatus) :
+    assessmentDuty.expected .established .established = .established ∧
+    assessmentPerformance.expected .established .established b = b := by
+  cases b <;> decide
+
+/-- 漏抄或抄送事实未核，不取消适用的两个抄送要求。 -/
+theorem copy_duties_not_lost_by_nonperformance (s : FactStatus) :
+    recommendationCopyDuty.expected .established .established = .established ∧
+    decisionCopyDuty.expected .established .established = .established ∧
+    recommendationCopyPerformance.expected .established .established .established s = s ∧
+    decisionCopyPerformance.expected .established .established .established s = s := by
+  cases s <;> decide
+
+example : applicationRight.expected .negated = .negated ∧
+    applicationRight.expected .undetermined = .undetermined ∧
+    annualEvaluationDuty.expected .established .negated = .negated ∧
+    annualEvaluationDuty.expected .established .undetermined = .undetermined := by decide
+
+example : decisionSupervisionPerformance.expected .established .established = .established ∧
+    executionSupervisionPerformance.expected .established .negated = .negated ∧
+    executionSupervisionDuty.expected .established = .established ∧
+    procuratorateSupervision.expected .established .established .negated = .negated := by decide
 
 example :
-    [assessmentDuty.reading.source, hearingDuty.reading.source,
-     recommendationDuty.reading.source, recommendationCopyDuty.reading.source,
-     decisionDuty.reading.source, decisionCopyDuty.reading.source,
-     reconsiderationRight.reading.source, provincialOrganization.reading.source,
-     annualEvaluationDuty.reading.source, releaseOpinionDuty.reading.source,
-     releaseDecisionAuthority.reading.source, applicationRight.reading.source,
+    [YearReview.mk .negated .established .established,
+     YearReview.mk .established .negated .negated].map
+      (fun y => releaseOpinionDuty.expected .established .established y.reformed y.notDangerous) =
+      [.negated, .negated] := by decide
+
+example :
+    [YearReview.mk .negated .established .established,
+     YearReview.mk .established .established .negated].map
+      (fun y => releaseOpinionDuty.expected .established .established y.reformed y.notDangerous) =
+      [.negated, .established] := by decide
+
+example :
+    [assessmentDuty.reading.source,
+     assessmentPerformance.reading.source,
+     hearingDuty.reading.source,
+     hearingPerformance.reading.source,
+     recommendationDuty.reading.source,
+     recommendationPerformance.reading.source,
+     recommendationCopyDuty.reading.source,
+     recommendationCopyPerformance.reading.source,
+     decisionDuty.reading.source,
+     decisionPerformance.reading.source,
+     decisionCopyDuty.reading.source,
+     decisionCopyPerformance.reading.source,
+     reconsiderationRight.reading.source,
+     reconsiderationExercise.reading.source,
+     provincialOrganization.reading.source,
+     annualEvaluationDuty.reading.source,
+     annualEvaluationPerformance.reading.source,
+     releaseOpinionDuty.reading.source,
+     releaseDecisionAuthority.reading.source,
+     applicationRight.reading.source,
+     applicationExercise.reading.source,
+     decisionSupervisionDuty.reading.source,
+     executionSupervisionDuty.reading.source,
+     decisionSupervisionPerformance.reading.source,
+     executionSupervisionPerformance.reading.source,
      procuratorateSupervision.reading.source].map
       (fun x => (x.provision.article, x.provision.paragraph)) =
-      [(30, "1"), (30, "1"), (30, "1"), (30, "1"), (30, "2"), (30, "2"),
-       (30, "2"), (30, "3"), (30, "3"), (30, "3"), (30, "3"), (30, "3"),
-       (30, "4")] := by
-  decide
+      [(30, "1"), (30, "1"), (30, "1"), (30, "1"), (30, "1"), (30, "1"), (30, "1"), (30, "1"), (30, "2"), (30, "2"), (30, "2"), (30, "2"), (30, "2"), (30, "2"), (30, "3"), (30, "3"), (30, "3"), (30, "3"), (30, "3"), (30, "3"), (30, "3"), (30, "4"), (30, "4"), (30, "4"), (30, "4"), (30, "4")] := by decide
 
 example :
     (assessmentDuty.reading.source.provision.law,
      assessmentDuty.reading.source.provision.edition) =
-      (LawSource.LawIdentity.registered "cn_04_060", "2018-04-27") := by
-  decide
+      (LawSource.LawIdentity.registered "cn_04_060", "2018-04-27") := by decide
 
 end CnLaw.Semantics.Counterterrorism.PlacementEducation
