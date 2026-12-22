@@ -112,5 +112,53 @@
   "article": "9",
   "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
   "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading1_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading1_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading2_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading2_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_pending_not_negated"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_candidates_diverge"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_movable_causation_boundary"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_non_compensation_out_of_domain"
  }
 ]
