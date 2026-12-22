@@ -160,5 +160,17 @@
   "article": "9",
   "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
   "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_non_compensation_out_of_domain"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_candidates_registry"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_case_domain_iff"
  }
 ]

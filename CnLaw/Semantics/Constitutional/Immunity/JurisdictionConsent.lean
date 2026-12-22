@@ -424,6 +424,22 @@ theorem relief_pending_not_negated :
      externalFacts := ["前款第二项情形、作出答辩前是否不可能知道可主张豁免的事实、是否在合理时间内主张。"] },
    (reliefReading1Candidate, reliefReading2Candidate)⟩
 
+/-- 两种补救读法的候选登记约束：候选顺序、有效期起点、现行规则集资格与元数据固定；
+任一候选的登记元数据被改动即被本定理拒绝。 -/
+theorem relief_candidates_registry :
+    reliefCandidates.expected.1 = reliefReading1Candidate ∧
+      reliefCandidates.expected.2 = reliefReading2Candidate ∧
+      reliefReading1Candidate.isCurrent = true ∧ reliefReading2Candidate.isCurrent = true ∧
+      reliefReading1Candidate.basis.effectiveDate = some 20240101 ∧
+      reliefReading2Candidate.basis.effectiveDate = some 20240101 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- 候选域谓词固定：前款第二项情形为「参加诉讼 ∧（实体答辩 ∨ 反诉）」，参加诉讼单独否定或仅一方成立均不属该域。 -/
+theorem relief_case_domain_iff (c : ReliefCase) :
+    reliefCaseDomain c ↔
+      (c.participate = .established ∧ (c.answer = .established ∨ c.counterclaim = .established)) := by
+  simp [reliefCaseDomain, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff]
+
 /-- 同一事实（前款第二项情形成立、仅有反诉、实体答辩被否定、不可能知道成立）下，
 两种候选读法对补救是否成立得出相反结论。 -/
 theorem relief_candidates_diverge :
